@@ -1,0 +1,62 @@
+{
+  "id": "deepseek-harness",
+  "displayName": "DeepSeek Harness",
+  "vendor": "DeepSeek",
+  "description": "DeepSeek Harness (dsh) desktop & CLI agent powered by Cordis.",
+  "homepage": "https://github.com/deepseek-ai/dsh",
+  "detect": {
+    "dirs": ["~/.dsh"],
+    "files": ["~/.dsh/profiles/desktop/cordis.patch.yml", "%LOCALAPPDATA%\\Programs\\DeepSeek Harness\\DeepSeek Harness.exe"],
+    "binaries": ["dsh"],
+    "envVars": ["DSH_HOME"]
+  },
+  "capabilities": {
+    "skills": {
+      "scanDirs": ["~/.dsh/skills", "~/.agents/skills"],
+      "pushDir": "~/.dsh/skills"
+    },
+    "subagents": {
+      "dir": "~/.dsh/agents"
+    },
+    "mcp": {
+      "driver": "yaml-patch",
+      "path": "~/.dsh/profiles/desktop/cordis.patch.yml",
+      "altPaths": ["~/.dsh/profiles/web/cordis.patch.yml"],
+      "schemaPreset": "cordis-mcp",
+      "headersKey": "headers",
+      "envKey": "env",
+      "disabledKey": "disabled",
+      "idPrefix": "mcp-",
+      "matchField": "name",
+      "matchValue": "@deepseek-ai/dsh-mcp-client",
+      "unsupportedTransports": ["sse"]
+    },
+    "memory": {
+      "mainFile": "~/.dsh/AGENTS.md",
+      "rulesDir": "~/.dsh/rules"
+    },
+    "plugins": {
+      "driver": "yaml-patch",
+      "path": "~/.dsh/profiles/desktop/cordis.patch.yml",
+      "matchField": "name",
+      "excludeValues": [
+        "@deepseek-ai/dsh-mcp-client",
+        "@deepseek-ai/dsh-llm-pi-ai",
+        "@deepseek-ai/dsh-agent-default-model"
+      ]
+    },
+    "hooks": {
+      "driver": "yaml-patch",
+      "path": "~/.dsh/profiles/desktop/cordis.patch.yml",
+      "matchField": "name",
+      "matchValue": "@deepseek-ai/dsh-hooks"
+    },
+    "cli": {
+      "binary": "dsh",
+      "versionArgs": ["--version"],
+      "installCmd": "npm install -g @deepseek-ai/dsh",
+      "updateCmd": "npm install -g @deepseek-ai/dsh@latest",
+      "envKeys": ["DEEPSEEK_API_KEY", "OPENAI_API_KEY", "DSH_HOME"]
+    }
+  }
+}

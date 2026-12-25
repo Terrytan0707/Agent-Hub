@@ -1,0 +1,54 @@
+{
+  "id": "codex",
+  "displayName": "OpenAI Codex",
+  "vendor": "OpenAI",
+  "description": "OpenAI Codex CLI and desktop coding agent.",
+  "homepage": "https://github.com/openai/codex",
+  "detect": {
+    "dirs": ["~/.codex"],
+    "files": ["~/.codex/config.toml"],
+    "binaries": ["codex"],
+    "envVars": ["CODEX_HOME"]
+  },
+  "capabilities": {
+    "skills": {
+      "scanDirs": ["~/.codex/skills", "~/.agents/skills"],
+      "pushDir": "~/.codex/skills"
+    },
+    "subagents": {
+      "dir": "~/.codex/agents"
+    },
+    "mcp": {
+      "driver": "toml-table",
+      "path": "~/.codex/config.toml",
+      "rootKey": "mcp_servers",
+      "schemaPreset": "codex-toml",
+      "headersKey": "http_headers",
+      "envKey": "env",
+      "omitType": true,
+      "enabledKey": "enabled",
+      "unsupportedTransports": ["sse"]
+    },
+    "memory": {
+      "mainFile": "~/.codex/AGENTS.md",
+      "rulesDir": "~/.codex/rules"
+    },
+    "plugins": {
+      "driver": "dir-list",
+      "path": "~/.codex/plugins"
+    },
+    "hooks": {
+      "driver": "json-map",
+      "path": "~/.codex/hooks.json",
+      "scanPaths": ["~/.codex/hooks.json", "~/.codex/plugins/cache"],
+      "rootKey": "hooks"
+    },
+    "cli": {
+      "binary": "codex",
+      "versionArgs": ["--version"],
+      "installCmd": "npm install -g @openai/codex",
+      "updateCmd": "npm install -g @openai/codex@latest",
+      "envKeys": ["OPENAI_API_KEY", "OPENAI_BASE_URL", "CODEX_HOME"]
+    }
+  }
+}

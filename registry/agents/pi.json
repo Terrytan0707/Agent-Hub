@@ -1,0 +1,38 @@
+{
+  "id": "pi",
+  "displayName": "Pi Agent",
+  "vendor": "Pi",
+  "description": "Pi minimalist coding agent.",
+  "homepage": "https://github.com/badlogic/pi-mono",
+  "detect": {
+    "dirs": ["~/.pi/agent"],
+    "files": ["~/.pi/agent/mcp.json"],
+    "binaries": ["pi"],
+    "envVars": []
+  },
+  "capabilities": {
+    "skills": {
+      "scanDirs": ["~/.pi/agent/skills", "~/.agents/skills"],
+      "pushDir": "~/.pi/agent/skills"
+    },
+    "mcp": {
+      "driver": "json-map",
+      "path": "~/.pi/agent/mcp.json",
+      "rootKey": "mcpServers",
+      "schemaPreset": "standard",
+      "headersKey": "headers",
+      "envKey": "env",
+      "enabledKey": "enabled",
+      "unsupportedTransports": ["sse"]
+    },
+    "memory": {
+      "mainFile": "~/.pi/agent/AGENTS.md",
+      "rulesDir": "~/.pi/agent/rules"
+    },
+    "cli": {
+      "binary": "pi",
+      "versionArgs": ["--version"],
+      "envKeys": ["OPENAI_API_KEY", "ANTHROPIC_API_KEY"]
+    }
+  }
+}

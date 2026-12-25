@@ -1,0 +1,41 @@
+{
+  "id": "gemini-cli",
+  "displayName": "Gemini CLI",
+  "vendor": "Google",
+  "description": "Google Gemini command-line agent.",
+  "homepage": "https://github.com/google-gemini/gemini-cli",
+  "detect": {
+    "dirs": ["~/.gemini/skills"],
+    "files": ["~/.gemini/settings.json"],
+    "binaries": ["gemini"],
+    "envVars": ["GEMINI_API_KEY"]
+  },
+  "capabilities": {
+    "skills": {
+      "scanDirs": ["~/.gemini/skills", "~/.agents/skills"],
+      "pushDir": "~/.gemini/skills"
+    },
+    "subagents": {
+      "dir": "~/.gemini/agents"
+    },
+    "mcp": {
+      "driver": "json-map",
+      "path": "~/.gemini/settings.json",
+      "rootKey": "mcpServers",
+      "schemaPreset": "standard",
+      "headersKey": "headers",
+      "envKey": "env"
+    },
+    "memory": {
+      "mainFile": "~/.gemini/GEMINI.md",
+      "rulesDir": "~/.gemini/rules"
+    },
+    "cli": {
+      "binary": "gemini",
+      "versionArgs": ["--version"],
+      "installCmd": "npm install -g @google/gemini-cli",
+      "updateCmd": "npm install -g @google/gemini-cli@latest",
+      "envKeys": ["GEMINI_API_KEY", "GOOGLE_GEMINI_BASE_URL"]
+    }
+  }
+}

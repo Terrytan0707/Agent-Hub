@@ -1,0 +1,16 @@
+# Dependencies & build outputs
+/node_modules/
+/dist/
+/target/
+/src-tauri/gen/
+
+# Local Cargo mirror config
+/.cargo/config.toml
+
+# Environment, IDE & OS files
+.env
+.env.*
+.vscode/
+*.log
+.DS_Store
+Thumbs.db

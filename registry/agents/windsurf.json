@@ -1,0 +1,37 @@
+{
+  "id": "windsurf",
+  "displayName": "Windsurf",
+  "vendor": "Codeium",
+  "description": "Windsurf AI IDE by Codeium.",
+  "homepage": "https://windsurf.com",
+  "detect": {
+    "dirs": ["~/.codeium/windsurf"],
+    "files": ["~/.codeium/windsurf/mcp_config.json"],
+    "binaries": ["windsurf"],
+    "envVars": []
+  },
+  "capabilities": {
+    "skills": {
+      "scanDirs": ["~/.codeium/windsurf/skills", "~/.agents/skills"],
+      "pushDir": "~/.codeium/windsurf/skills"
+    },
+    "mcp": {
+      "driver": "json-map",
+      "path": "~/.codeium/windsurf/mcp_config.json",
+      "rootKey": "mcpServers",
+      "schemaPreset": "standard",
+      "headersKey": "headers",
+      "envKey": "env",
+      "urlKey": "serverUrl"
+    },
+    "memory": {
+      "mainFile": "~/.codeium/windsurf/memories/global_rules.md",
+      "rulesDir": "~/.codeium/windsurf/rules"
+    },
+    "cli": {
+      "binary": "windsurf",
+      "versionArgs": ["--version"],
+      "envKeys": []
+    }
+  }
+}

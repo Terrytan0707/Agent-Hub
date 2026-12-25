@@ -1,0 +1,45 @@
+{
+  "id": "cursor",
+  "displayName": "Cursor",
+  "vendor": "Anysphere",
+  "description": "Cursor AI code editor.",
+  "homepage": "https://cursor.com",
+  "detect": {
+    "dirs": ["~/.cursor"],
+    "files": ["~/.cursor/mcp.json"],
+    "binaries": ["cursor"],
+    "envVars": []
+  },
+  "capabilities": {
+    "skills": {
+      "scanDirs": ["~/.cursor/skills", "~/.agents/skills"],
+      "pushDir": "~/.cursor/skills"
+    },
+    "subagents": {
+      "dir": "~/.cursor/agents"
+    },
+    "mcp": {
+      "driver": "json-map",
+      "path": "~/.cursor/mcp.json",
+      "rootKey": "mcpServers",
+      "schemaPreset": "standard",
+      "headersKey": "headers",
+      "envKey": "env"
+    },
+    "memory": {
+      "mainFile": "~/.cursor/AGENTS.md",
+      "rulesDir": "~/.cursor/rules"
+    },
+    "hooks": {
+      "driver": "json-map",
+      "path": "~/.cursor/hooks.json",
+      "scanPaths": ["~/.cursor/hooks.json"],
+      "rootKey": "hooks"
+    },
+    "cli": {
+      "binary": "cursor",
+      "versionArgs": ["--version"],
+      "envKeys": []
+    }
+  }
+}

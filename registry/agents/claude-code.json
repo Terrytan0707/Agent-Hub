@@ -1,0 +1,51 @@
+{
+  "id": "claude-code",
+  "displayName": "Claude Code",
+  "vendor": "Anthropic",
+  "description": "Anthropic Claude Code CLI agent.",
+  "homepage": "https://docs.anthropic.com/en/docs/claude-code",
+  "detect": {
+    "dirs": ["~/.claude"],
+    "files": ["~/.claude.json", "~/.claude/settings.json"],
+    "binaries": ["claude"],
+    "envVars": ["CLAUDE_CONFIG_DIR"]
+  },
+  "capabilities": {
+    "skills": {
+      "scanDirs": ["~/.claude/skills", "~/.agents/skills"],
+      "pushDir": "~/.claude/skills"
+    },
+    "subagents": {
+      "dir": "~/.claude/agents"
+    },
+    "mcp": {
+      "driver": "json-map",
+      "path": "~/.claude.json",
+      "rootKey": "mcpServers",
+      "schemaPreset": "standard",
+      "headersKey": "headers",
+      "envKey": "env"
+    },
+    "memory": {
+      "mainFile": "~/.claude/CLAUDE.md",
+      "rulesDir": "~/.claude/rules"
+    },
+    "plugins": {
+      "driver": "dir-list",
+      "path": "~/.claude/plugins"
+    },
+    "hooks": {
+      "driver": "json-map",
+      "path": "~/.claude/settings.json",
+      "scanPaths": ["~/.claude/settings.json", "~/.claude/hooks.json", "~/.claude/plugins"],
+      "rootKey": "hooks"
+    },
+    "cli": {
+      "binary": "claude",
+      "versionArgs": ["--version"],
+      "installCmd": "npm install -g @anthropic-ai/claude-code",
+      "updateCmd": "npm install -g @anthropic-ai/claude-code@latest",
+      "envKeys": ["ANTHROPIC_API_KEY", "ANTHROPIC_BASE_URL", "ANTHROPIC_AUTH_TOKEN"]
+    }
+  }
+}

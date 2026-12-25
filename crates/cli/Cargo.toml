@@ -1,0 +1,15 @@
+[package]
+name = "agent-hub-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "agent-hub-cli"
+path = "src/main.rs"
+
+[dependencies]
+agent-hub-core = { path = "../core" }
+clap = { version = "4", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }

@@ -1,0 +1,47 @@
+{
+  "id": "copilot",
+  "displayName": "GitHub Copilot CLI",
+  "vendor": "GitHub",
+  "description": "GitHub Copilot CLI coding assistant.",
+  "homepage": "https://github.com/features/copilot",
+  "detect": {
+    "dirs": ["~/.copilot"],
+    "files": ["~/.copilot/mcp-config.json"],
+    "binaries": ["copilot"],
+    "envVars": []
+  },
+  "capabilities": {
+    "skills": {
+      "scanDirs": ["~/.copilot/skills", "~/.agents/skills"],
+      "pushDir": "~/.copilot/skills"
+    },
+    "subagents": {
+      "dir": "~/.copilot/agents"
+    },
+    "mcp": {
+      "driver": "json-map",
+      "path": "~/.copilot/mcp-config.json",
+      "rootKey": "mcpServers",
+      "schemaPreset": "standard",
+      "headersKey": "headers",
+      "envKey": "env"
+    },
+    "memory": {
+      "mainFile": "~/.copilot/copilot-instructions.md",
+      "rulesDir": "~/.copilot/rules"
+    },
+    "hooks": {
+      "driver": "json-map",
+      "path": "~/.copilot/hooks.json",
+      "scanPaths": ["~/.copilot/hooks.json"],
+      "rootKey": "hooks"
+    },
+    "cli": {
+      "binary": "copilot",
+      "versionArgs": ["--version"],
+      "installCmd": "npm install -g @github/copilot",
+      "updateCmd": "npm install -g @github/copilot@latest",
+      "envKeys": ["GITHUB_TOKEN"]
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "id": "antigravity",
+  "displayName": "Antigravity",
+  "vendor": "Google",
+  "description": "Google Antigravity IDE & agentic coding environment.",
+  "homepage": "https://antigravity.google",
+  "detect": {
+    "dirs": ["~/.gemini/config", "~/.gemini/antigravity"],
+    "files": ["~/.gemini/config/mcp_config.json"],
+    "binaries": ["agy"],
+    "envVars": []
+  },
+  "capabilities": {
+    "skills": {
+      "scanDirs": ["~/.gemini/config/skills", "~/.gemini/skills", "~/.agents/skills"],
+      "pushDir": "~/.gemini/config/skills"
+    },
+    "subagents": {
+      "dir": "~/.gemini/config/agents"
+    },
+    "mcp": {
+      "driver": "json-map",
+      "path": "~/.gemini/config/mcp_config.json",
+      "rootKey": "mcpServers",
+      "schemaPreset": "standard",
+      "headersKey": "headers",
+      "envKey": "env",
+      "urlKey": "serverUrl",
+      "omitType": true,
+      "disabledKey": "disabled",
+      "unsupportedTransports": ["sse"]
+    },
+    "memory": {
+      "mainFile": "~/.gemini/GEMINI.md",
+      "rulesDir": "~/.gemini/config/rules"
+    },
+    "plugins": {
+      "driver": "dir-list",
+      "path": "~/.gemini/config/plugins"
+    },
+    "hooks": {
+      "driver": "json-map",
+      "path": "~/.gemini/config/hooks.json",
+      "scanPaths": ["~/.gemini/config/hooks.json", "~/.gemini/config/plugins"],
+      "rootKey": "hooks"
+    },
+    "cli": {
+      "binary": "agy",
+      "versionArgs": ["--version"],
+      "envKeys": ["GEMINI_API_KEY", "GOOGLE_API_KEY"]
+    }
+  }
+}

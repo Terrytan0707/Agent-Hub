@@ -1,0 +1,36 @@
+{
+  "id": "openclaw",
+  "displayName": "OpenClaw",
+  "vendor": "OpenClaw",
+  "description": "OpenClaw personal AI agent workspace.",
+  "homepage": "https://github.com/openclaw/openclaw",
+  "detect": {
+    "dirs": ["~/.openclaw"],
+    "files": ["~/.openclaw/openclaw.json"],
+    "binaries": ["openclaw"],
+    "envVars": []
+  },
+  "capabilities": {
+    "skills": {
+      "scanDirs": ["~/.openclaw/skills", "~/.openclaw/workspace/skills"],
+      "pushDir": "~/.openclaw/skills"
+    },
+    "mcp": {
+      "driver": "json-map",
+      "path": "~/.openclaw/openclaw.json",
+      "rootKey": "mcpServers",
+      "schemaPreset": "standard",
+      "headersKey": "headers",
+      "envKey": "env"
+    },
+    "memory": {
+      "mainFile": "~/.openclaw/workspace/AGENTS.md",
+      "rulesDir": "~/.openclaw/workspace/rules"
+    },
+    "cli": {
+      "binary": "openclaw",
+      "versionArgs": ["--version"],
+      "envKeys": []
+    }
+  }
+}

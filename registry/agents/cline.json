@@ -1,0 +1,37 @@
+{
+  "id": "cline",
+  "displayName": "Cline",
+  "vendor": "Cline",
+  "description": "Cline autonomous coding agent for VS Code.",
+  "homepage": "https://github.com/cline/cline",
+  "detect": {
+    "dirs": ["~/.cline", "%APPDATA%\\Code\\User\\globalStorage\\saoudrizwan.claude-dev"],
+    "files": ["%APPDATA%\\Code\\User\\globalStorage\\saoudrizwan.claude-dev\\settings\\cline_mcp_settings.json"],
+    "binaries": ["cline"],
+    "envVars": []
+  },
+  "capabilities": {
+    "skills": {
+      "scanDirs": ["~/.cline/skills", "~/.agents/skills"],
+      "pushDir": "~/.cline/skills"
+    },
+    "mcp": {
+      "driver": "json-map",
+      "path": "%APPDATA%\\Code\\User\\globalStorage\\saoudrizwan.claude-dev\\settings\\cline_mcp_settings.json",
+      "rootKey": "mcpServers",
+      "schemaPreset": "standard",
+      "headersKey": "headers",
+      "envKey": "env",
+      "disabledKey": "disabled"
+    },
+    "memory": {
+      "mainFile": "~/.cline/rules/AGENTS.md",
+      "rulesDir": "~/.cline/rules"
+    },
+    "cli": {
+      "binary": "cline",
+      "versionArgs": ["--version"],
+      "envKeys": []
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "id": "opencode",
+  "displayName": "OpenCode",
+  "vendor": "Anomaly",
+  "description": "OpenCode open-source terminal coding agent.",
+  "homepage": "https://opencode.ai",
+  "detect": {
+    "dirs": ["~/.config/opencode"],
+    "files": ["~/.config/opencode/opencode.json"],
+    "binaries": ["opencode"],
+    "envVars": ["OPENCODE_CONFIG"]
+  },
+  "capabilities": {
+    "skills": {
+      "scanDirs": ["~/.config/opencode/skills", "~/.agents/skills"],
+      "pushDir": "~/.config/opencode/skills"
+    },
+    "subagents": {
+      "dir": "~/.config/opencode/agents"
+    },
+    "mcp": {
+      "driver": "json-map",
+      "path": "~/.config/opencode/opencode.json",
+      "rootKey": "mcp",
+      "schemaPreset": "opencode-mcp",
+      "headersKey": "headers",
+      "envKey": "environment",
+      "enabledKey": "enabled"
+    },
+    "memory": {
+      "mainFile": "~/.config/opencode/AGENTS.md",
+      "rulesDir": "~/.config/opencode/rules"
+    },
+    "plugins": {
+      "driver": "dir-list",
+      "path": "~/.config/opencode/plugins"
+    },
+    "cli": {
+      "binary": "opencode",
+      "versionArgs": ["--version"],
+      "installCmd": "npm install -g opencode-ai",
+      "updateCmd": "npm install -g opencode-ai@latest",
+      "envKeys": ["OPENAI_API_KEY", "ANTHROPIC_API_KEY"]
+    }
+  }
+}
